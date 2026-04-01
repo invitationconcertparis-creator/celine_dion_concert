@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concert Céline Dion : Renaissance</title>
+  <style>
+    :root {
+      --bg: #f8f2ea;
+      --bg2: #efe3d3;
+      --panel: rgba(255, 251, 245, 0.96);
+      --text: #4b362b;
+      --muted: #8b6d5a;
+      --line: rgba(120, 86, 60, 0.14);
+      --shadow: rgba(110, 78, 55, 0.12);
+      --accent: #c88a4d;
+      --accent2: #e3b98f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(200,138,77,0.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(227,185,143,0.24), transparent 28%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1500px;
+    }
+
+    .top-title {
+      text-align: center;
+      font-size: clamp(28px, 3.6vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 10px 0 18px;
+      color: #4b362b;
+    }
+
+    .rule {
+      height: 1px;
+      width: 96%;
+      margin: 0 auto 28px;
+      background: linear-gradient(90deg, transparent, rgba(120,86,60,0.22), transparent);
+    }
+
+    .card {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(255,252,248,0.98) 0%, rgba(252,246,239,0.98) 100%);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: 0 20px 50px var(--shadow);
+      padding: 44px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 76vh;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.3vw, 64px);
+      line-height: 1.02;
+      font-weight: 800;
+      color: #3f2f26;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 24px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .highlight {
+      font-size: 20px;
+      line-height: 1.7;
+      padding: 22px 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(200,138,77,0.16);
+      background: linear-gradient(180deg, rgba(227,185,143,0.20), rgba(255,255,255,0.65));
+      color: #5f4639;
+      margin-bottom: 26px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      max-width: 360px;
+      margin: 0 0 28px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(200,138,77,0.14);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 800;
+      color: #4b362b;
+    }
+
+    .progress-wrap {
+      max-width: 760px;
+      margin-top: 8px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 17px;
+      color: #6f5647;
+      margin-bottom: 12px;
+    }
+
+    .progress {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(200,138,77,0.12);
+      box-shadow: inset 0 0 0 1px rgba(200,138,77,0.12);
+    }
+
+    .progress-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ddb07a 0%, #c88a4d 100%);
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .ticket-panel,
+    .access-panel {
+      border-radius: 24px;
+      border: 1px solid rgba(200,138,77,0.14);
+      background: linear-gradient(180deg, rgba(255,253,249,0.96), rgba(250,244,235,0.96));
+      padding: 26px;
+    }
+
+    .ticket-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .poster {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+      margin-bottom: 18px;
+      background: rgba(0,0,0,0.05);
+    }
+
+    .event-name {
+      font-size: 38px;
+      line-height: 1.02;
+      margin: 0 0 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #3f2f26;
+    }
+
+    .event-sub {
+      font-size: 19px;
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .event-meta {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #5c4639;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(200,138,77,0.18);
+      background: linear-gradient(180deg, #ddb07a 0%, #c88a4d 100%);
+      color: white;
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(200,138,77,0.24);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.2s ease;
+    }
+
+    .cta:hover {
+      background: linear-gradient(180deg, #e3b98f 0%, #c88a4d 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(200,138,77,0.28);
+    }
+
+    .cta:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .reveal {
+      text-align: center;
+      padding: 56px 36px;
+    }
+
+    .reveal h2 {
+      font-size: clamp(34px, 4.3vw, 60px);
+      margin: 0 0 18px;
+      color: #3f2f26;
+    }
+
+    .reveal p {
+      font-size: 23px;
+      line-height: 1.8;
+      max-width: 920px;
+      margin: 0 auto 14px;
+      color: #5c4639;
+    }
+
+    .reveal .big {
+      font-size: 30px;
+      color: #3f2f26;
+    }
+
+    .subtle {
+      font-size: 15px !important;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .stats {
+        max-width: none;
+      }
+
+      .progress-wrap {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div id="queueView">
+      <div class="top-title">Concert Céline Dion : Renaissance</div>
+      <div class="rule"></div>
+
+      <section class="card">
+        <div class="grid">
+          <div>
+            <div class="eyebrow">Accès exclusif</div>
+            <h1>Céline dion concert</h1>
+
+            <p class="lead">
+              Accès en cours de préparation.
+            </p>
+
+            <div class="highlight">
+              Votre session a bien été enregistrée. Veuillez patienter pendant la mise à disposition des prochaines places.
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-label">Progression actuelle</div>
+                <div class="stat-value" id="progressOnly">0%</div>
+              </div>
+
+              <div class="stat">
+                <div class="stat-label">Statut</div>
+                <div class="stat-value" id="status">Préparation</div>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Avancement de la file</span>
+                <span id="progressText">0%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side">
+            <div class="ticket-panel">
+              <div class="ticket-title">Accès sélectionné</div>
+              <img class="poster" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=80" alt="Visuel événement" />
+              <div class="event-name">Concert Céline Dion : Renaissance</div>
+              <div class="event-sub">Paris • 12 septembre 2026</div>
+              <div class="event-meta">
+                Ouverture progressive des accès<br />
+                Session prioritaire enregistrée<br />
+                Validation finale à l’issue de la file
+              </div>
+            </div>
+
+            <div class="access-panel">
+              <div class="ticket-title">Action</div>
+              <button id="unlockBtn" class="cta" disabled>Prendre ses places</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div id="revealView" class="hidden">
+      <div class="top-title">Access Granted</div>
+      <div class="rule"></div>
+
+      <section class="card reveal">
+        <h2>Poisson d’avril</h2>
+        <p>
+          Tu as attendu jusqu’au bout…
+        </p>
+        <p class="big">
+          Et oui, c’était un poisson d’avril. 🐟
+        </p>
+        <p>
+          Mais tu fais officiellement partie des personnes les plus patientes que je connaisse.
+        </p>
+        <p class="subtle">
+          Vous pouvez modifier ce message final si vous voulez une chute différente.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const progressTextEl = document.getElementById('progressText');
+    const progressBarEl = document.getElementById('progressBar');
+    const progressOnlyEl = document.getElementById('progressOnly');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const queueView = document.getElementById('queueView');
+    const revealView = document.getElementById('revealView');
+
+    const totalSteps = 100;
+    let step = 0;
+
+    function updateUI() {
+      const progress = Math.min(100, step);
+      progressTextEl.textContent = `${progress}%`;
+      progressOnlyEl.textContent = `${progress}%`;
+      progressBarEl.style.width = `${progress}%`;
+
+      if (progress < 25) statusEl.textContent = 'Préparation';
+      else if (progress < 55) statusEl.textContent = 'Ouverture progressive';
+      else if (progress < 85) statusEl.textContent = 'Accès prioritaire';
+      else if (progress < 100) statusEl.textContent = 'Dernière étape';
+      else statusEl.textContent = 'Accès ouvert';
+    }
+
+    updateUI();
+
+    const interval = setInterval(() => {
+      step += 1;
+      updateUI();
+
+      if (step >= totalSteps) {
+        clearInterval(interval);
+        unlockBtn.disabled = false;
+      }
+    }, 1000);
+
+    unlockBtn.addEventListener('click', () => {
+      queueView.classList.add('hidden');
+      revealView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
